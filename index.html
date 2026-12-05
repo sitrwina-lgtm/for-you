@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لخديجة 🌹</title>
+  <!-- استيراد خط Cairo الأنيق من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- تحميل Tailwind CSS للتصميم المتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            plumDark: '#0b060d',
+            burgundyDeep: '#220c1b',
+            roseAccent: '#ff4d88',
+            roseSoft: '#ffb3cc',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* تنسيقات الخلفية الرومانسية الداكنة والأنيميشن */
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top center, #290e20 0%, #120710 60%, #070408 100%);
+      color: #fff5f8;
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* تأثير البطاقة الزجاجية (Glassmorphism) */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 143, 179, 0.22);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), inset 0 0 30px rgba(255, 77, 136, 0.08);
+    }
+
+    /* أنيميشن ظهور المراحل بنعومة */
+    .step-panel {
+      display: none;
+      animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* تساقط بتلات الورد والنجوم في الخلفية */
+    .petal {
+      position: fixed;
+      top: -10%;
+      pointer-events: none;
+      z-index: 1;
+      animation: petalFall linear forwards;
+      filter: drop-shadow(0 0 8px rgba(255, 77, 136, 0.35));
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translateY(-8vh) rotate(0deg) translateX(0px);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.8;
+      }
+      85% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(112vh) rotate(360deg) translateX(35px);
+        opacity: 0;
+      }
+    }
+
+    /* توهج وطفو بوكي الورد في الخاتمة */
+    @keyframes floatBouquet {
+      0%, 100% {
+        transform: translateY(0px) rotate(-2deg) scale(1);
+      }
+      50% {
+        transform: translateY(-10px) rotate(2deg) scale(1.04);
+      }
+    }
+
+    .animate-bouquet {
+      animation: floatBouquet 3s ease-in-out infinite;
+      filter: drop-shadow(0 15px 25px rgba(255, 77, 136, 0.45));
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.55;
+      }
+      50% {
+        transform: scale(1.25);
+        opacity: 0.95;
+      }
+    }
+
+    .bouquet-aura {
+      animation: pulseGlow 2.6s ease-in-out infinite;
+    }
+
+    /* تدرج لوني للنصوص الرئيسية */
+    .text-gradient-rose {
+      background: linear-gradient(135deg, #ffffff 0%, #ffb3cc 50%, #ff4d88 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-love {
+      background: linear-gradient(135deg, #ff99bb 0%, #ff3377 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* زر التفاعل الرئيسي */
+    .btn-rose {
+      background: linear-gradient(135deg, #ff4d88 0%, #d41e5b 100%);
+      box-shadow: 0 10px 28px rgba(255, 77, 136, 0.4);
+      transition: all 0.25s ease;
+    }
+
+    .btn-rose:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(255, 77, 136, 0.58);
+    }
+
+    .btn-rose:active {
+      transform: scale(0.98);
+    }
+
+    /* بطاقات الاختيارات */
+    .choice-card {
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 179, 204, 0.24);
+      transition: all 0.25s ease;
+    }
+
+    .choice-card:hover {
+      background: rgba(255, 77, 136, 0.22);
+      border-color: #ff6699;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 77, 136, 0.22);
+    }
+
+    .choice-card:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6 relative">
+
+  <!-- حاوية الوريدات المتساقطة في الخلفية -->
+  <div id="petalsLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  <!-- البطاقة التفاعلية الرئيسية -->
+  <main class="relative z-10 w-full max-w-md glass-card rounded-3xl p-7 sm:p-9 text-center">
+
+    <!-- المرحلة 0: الترحيب -->
+    <section id="step-0" class="step-panel active">
+      <div class="inline-block px-4 py-1.5 rounded-full bg-roseAccent/15 border border-roseAccent/35 text-roseSoft text-xs sm:text-sm font-bold mb-5">
+        رسالة صغيرة ليك 🌹
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-gradient-rose mb-4 leading-snug">
+        أهلاً خديجة ✨
+      </h1>
+
+      <p class="text-roseSoft/90 text-base sm:text-lg leading-relaxed mb-8">
+        صاوبت هاد الصفحة البسيطة خصيصاً ليك... فيها غير جوج أسئلة خفاف وكلمة من القلب.
+      </p>
+
+      <button onclick="goToStep(1)" class="btn-rose w-full py-4 px-6 rounded-2xl text-white font-bold text-base sm:text-lg cursor-pointer">
+        يلاه نبداو 🌸
+      </button>
+    </section>
+
+    <!-- المرحلة 1: السؤال الأول (التقدير والحب) -->
+    <section id="step-1" class="step-panel">
+      <div class="inline-block px-4 py-1.5 rounded-full bg-roseAccent/15 border border-roseAccent/35 text-roseSoft text-xs sm:text-sm font-bold mb-5">
+        السؤال 1 من 2
+      </div>
+
+      <h2 class="text-xl sm:text-2xl font-bold text-white mb-6 leading-relaxed">
+        خديجة، عرفتي علاش صاوبت هاد الصفحة خصيصاً ليك؟
+      </h2>
+
+      <div class="space-y-3.5">
+        <button onclick="goToStep(2)" class="choice-card w-full p-4 sm:p-5 rounded-2xl text-white font-semibold text-sm sm:text-base leading-relaxed cursor-pointer">
+          حيت وجودك بوحدو كيبدل الجو للأحسن 🌸
+        </button>
+
+        <button onclick="goToStep(2)" class="choice-card w-full p-4 sm:p-5 rounded-2xl text-white font-semibold text-sm sm:text-base leading-relaxed cursor-pointer">
+          حيت تستاهلي حاجة زوينة تفكرك فـ قيمتك عندي 🤍
+        </button>
+      </div>
+    </section>
+
+    <!-- المرحلة 2: السؤال الثاني (الثقة في النفس والتشجيع) -->
+    <section id="step-2" class="step-panel">
+      <div class="inline-block px-4 py-1.5 rounded-full bg-roseAccent/15 border border-roseAccent/35 text-roseSoft text-xs sm:text-sm font-bold mb-5">
+        السؤال 2 من 2
+      </div>
+
+      <h2 class="text-xl sm:text-2xl font-bold text-white mb-6 leading-relaxed">
+        وفاش كتفكري فـ أحلامك وطموحاتك، شنو خاصك ديما تتفكري؟
+      </h2>
+
+      <div class="space-y-3.5">
+        <button onclick="goToStep(3)" class="choice-card w-full p-4 sm:p-5 rounded-2xl text-white font-semibold text-sm sm:text-base leading-relaxed cursor-pointer">
+          بلي قدّها وقدود وقادرة نوصل لأي حاجة بغيتها ✨
+        </button>
+
+        <button onclick="goToStep(3)" class="choice-card w-full p-4 sm:p-5 rounded-2xl text-white font-semibold text-sm sm:text-base leading-relaxed cursor-pointer">
+          بلي مهما صعابت الطريق، أنا أقوى منها 💪
+        </button>
+      </div>
+    </section>
+
+    <!-- المرحلة 3: الرسالة الشخصية -->
+    <section id="step-3" class="step-panel">
+      <div class="inline-block px-4 py-1.5 rounded-full bg-roseAccent/15 border border-roseAccent/35 text-roseSoft text-xs sm:text-sm font-bold mb-5">
+        كلمة من قلبي 🤍
+      </div>
+
+      <div class="bg-roseAccent/10 border border-roseAccent/25 rounded-2xl p-5 sm:p-6 mb-7 text-base sm:text-lg text-white/95 leading-loose">
+        خديجة، هاد الصفحة غير سبب بسيط باش نقولك: كنشوف فيك طاقة زوينة وقلب كبير. كوني ديما واثقة فراسك، حيت عندك كلشي باش تحققي أي حاجة كتحلمي بيها... وديما غنبقى كنبغي ليك الخير من قلبي، وكنعزك بزاف. 🌹✨
+      </div>
+
+      <button onclick="goToStep(4)" class="btn-rose w-full py-4 px-6 rounded-2xl text-white font-bold text-base sm:text-lg cursor-pointer">
+        باقي ليك واحد الحاجة فاللخر 💐
+      </button>
+    </section>
+
+    <!-- المرحلة 4: الخاتمة مع بوكي الورد -->
+    <section id="step-4" class="step-panel">
+      <div class="relative mx-auto my-2 w-40 h-40 flex items-center justify-center">
+        <!-- هالة مضيئة خلف البوكي -->
+        <div class="bouquet-aura absolute w-32 h-32 rounded-full bg-roseAccent/35 blur-xl"></div>
+        <!-- بوكي الورد المتحرك -->
+        <div class="animate-bouquet text-8xl select-none relative z-10" role="img" aria-label="Bouquet">
+          💐
+        </div>
+      </div>
+
+      <h2 class="text-4xl sm:text-5xl font-extrabold text-gradient-love mb-3 mt-1">
+        كنبغيك ❤️
+      </h2>
+
+      <p class="text-roseSoft/95 text-base sm:text-lg leading-relaxed mb-7">
+        هادا بوكي ديال الورد ليك يا خديجة... خلي ديما ديك الضحكة منورة وجهك 🌹✨
+      </p>
+
+      <!-- زر خفيف لإعادة التجربة -->
+      <button onclick="goToStep(0)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-roseSoft/80 hover:text-white text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+        <span>إعادة العرض</span>
+        <span>🔄</span>
+      </button>
+    </section>
+
+    <!-- نقاط التقدم في الأسفل -->
+    <div id="progressDots" class="flex items-center justify-center gap-2 mt-7">
+      <span class="dot h-2 w-6 rounded-full bg-roseAccent transition-all duration-300"></span>
+      <span class="dot h-2 w-2 rounded-full bg-white/20 transition-all duration-300"></span>
+      <span class="dot h-2 w-2 rounded-full bg-white/20 transition-all duration-300"></span>
+      <span class="dot h-2 w-2 rounded-full bg-white/20 transition-all duration-300"></span>
+      <span class="dot h-2 w-2 rounded-full bg-white/20 transition-all duration-300"></span>
+    </div>
+
+  </main>
+
+  <script>
+    /**
+     * توليد بتلات الورد والنجوم المتساقطة في الخلفية
+     */
+    const petalsLayer = document.getElementById('petalsLayer');
+    const floralIcons = ['🌹', '🌸', '🌺', '✨', '🌷'];
+
+    function spawnPetal(isBurst = false) {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.textContent = floralIcons[Math.floor(Math.random() * floralIcons.length)];
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.fontSize = (Math.random() * 0.75 + 0.95) + 'rem';
+
+      const duration = isBurst ? (Math.random() * 4 + 4) : (Math.random() * 6 + 6);
+      petal.style.animationDuration = duration + 's';
+
+      petalsLayer.appendChild(petal);
+
+      // إزالة العنصر بعد انتهاء الحركة للحفاظ على سلاسة الأداء
+      setTimeout(() => {
+        petal.remove();
+      }, duration * 1000);
+    }
+
+    // تشغيل تساقط هادئ مستمر في الخلفية
+    setInterval(() => spawnPetal(false), 500);
+    for (let i = 0; i < 12; i++) {
+      setTimeout(() => spawnPetal(false), i * 180);
+    }
+
+    /**
+     * دالة الانتقال بين المراحل الخمس وتحديث نقاط التقدم
+     */
+    function goToStep(stepIndex) {
+      const panels = document.querySelectorAll('.step-panel');
+      panels.forEach((panel, index) => {
+        if (index === stepIndex) {
+          panel.classList.add('active');
+        } else {
+          panel.classList.remove('active');
+        }
+      });
+
+      // تحديث شكل نقاط التقدم السفلية
+      const dots = document.querySelectorAll('#progressDots .dot');
+      dots.forEach((dot, index) => {
+        if (index === stepIndex) {
+          dot.classList.remove('w-2', 'bg-white/20');
+          dot.classList.add('w-6', 'bg-roseAccent');
+        } else {
+          dot.classList.remove('w-6', 'bg-roseAccent');
+          dot.classList.add('w-2', 'bg-white/20');
+        }
+      });
+
+      // إطلاق دفعة إضافية من الوريدات في شاشة الخاتمة
+      if (stepIndex === 4) {
+        for (let i = 0; i < 24; i++) {
+          setTimeout(() => spawnPetal(true), i * 90);
+        }
+      }
+    }
+  </script>
+</body>
+</html>
